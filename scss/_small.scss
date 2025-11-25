@@ -1,0 +1,146 @@
+/* Prevent adjustments of font size after orientation changes.  */
+html {
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+    height: 100%;
+  }
+  
+  /*---- apply a natural box layout model to all elements -------*/
+  * {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+  }
+
+  body {
+    height: 100%;
+    font-family: $defaultFont;
+    font-weight: $normalWeight;
+    color: $fontColor;
+  }
+
+  #headerWrapper {
+    background-color: $primaryColor;
+  }  
+
+  header {
+    display: flex;
+    justify-content: left;
+    align-items: flex-end;
+    padding: $gutter;
+    gap: 8px;
+
+    #primaryNav {
+      margin-left: auto;
+      position: relative;
+    }
+  }
+
+  #primaryNav button::before {
+    content: "\2630";
+  }
+
+  #primaryNav button {
+    border: none;
+    background: none;
+    font-size: 2rem;
+    padding: 0;
+    width: 44px;
+    height: 44px;
+    top: 0;
+    right: 0;
+    cursor: pointer;
+  }
+
+  #primaryNav ul {
+    position: absolute;
+    right: $gutter;
+    width: 200px;
+    background-color: $accentColor;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid $accentColor;
+    box-shadow: 0 0 10px ;
+    text-align: right;
+  
+    display: none;
+    li a{
+      color: $whiteColor;
+      display: block;
+      padding: .75rem $gutter;
+      text-decoration: none;
+    }
+    li.active a {
+      background-color: $whiteColor;
+      color: $fontColor;
+      font-weight: $normalWeight;
+    }
+  }
+
+  #primaryNav button.open::before {
+    content: "\2715";
+  }
+
+  #primaryNav ul.open {
+    display: block;
+  }
+
+  h1 {
+    margin: 0;
+    padding: 20px 0 0 20px;
+    font-weight: $boldWeight;
+  }
+
+  //styling the rows
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 1rem 0;
+    padding: 0 8px;
+  }
+
+  //styling the columns
+  .column {
+    padding: 0 8px;
+    margin: 8px 0;
+  }
+
+  img {
+      width: 100%;
+      height: auto;
+      display: block;
+  }
+
+  //create the for loop
+  @for $i from 1 through 12 {
+    $w: calc($i /12) *100%;
+    .small-#{$i} {flex-basis: $w;}
+  }
+
+  .line, .round, .fill, .shadow {padding: 8px;}
+  .line{border: 1px $secondaryColor solid}
+  .round{border-radius: 9px;}
+  .fill{background-color: $secondaryColor; color: $whiteColor;}
+  .shadow{box-shadow: 0 0 10px $accentColor;}
+
+  p {
+    font-weight: $lightWeight;
+  }
+
+  .row ul {
+    font-weight: $lightWeight;
+  }
+
+  footer {
+    padding: 1rem $gutter;
+    background: $primaryColor;
+    p {
+        margin: 0;
+        font-weight: $normalWeight;
+        text-align: center;
+        color: $fontColor;
+    }
+}
